@@ -48,4 +48,5 @@ const written = readFileSync("/output/entry.txt", "utf8");
 if (written !== LINE) {
   throw new Error("read-back mismatch: /output/entry.txt differs from LINE");
 }
-console.log(`wrote ${length} characters to /output/entry.txt`);
+const bytes = Buffer.byteLength(LINE, "utf8");
+console.log(`wrote ${length} characters (${bytes} bytes) to /output/entry.txt`);
